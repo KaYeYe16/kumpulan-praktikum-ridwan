@@ -1,0 +1,31 @@
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: #f5f7fa;
+    padding: 40px;
+    line-height: 1.6;
+}
+
+    h1 {
+        color: #003366;
+    }
+    p {
+        text-align: justify;
+    }
+    .highlight {
+        color: red;
+        background-color: yellow;
+        font-weight: bold;
+    }
+    button {
+        margin-top: 20px;
+        padding: 8px 16px;
+        background-color: #003366;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0055aa;
+    }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<center>
+    <h1>Selamat Datang di Member</h1>
+    <button onclick="gantiNama(event)">Masukkan Nama</button>
+    <button onclick="hapusNama(event)">Hapus Nama</button>
+</center>
+
+<script type="text/javascript">
+    const namaMember = document.querySelector('h1');
+
+    // Mengecek apakah sudah ada nama yang tersimpan di localStorage
+    const namaTersimpan = localStorage.getItem('nama');
+    if (namaTersimpan) {
+        namaMember.innerHTML = 'Halo' + namaTersimpan + '!';
+    }
+
+    function gantiNama(e) {
+        let nama = prompt('Masukkan Nama Anda: ');
+        if (nama && nama.trim() !== '') {
+            localStorage.setItem('nama', nama);
+            namaMember.innerHTML = 'Halo ' + nama + '!';
+        } else {
+            alert('Nama tidak boleh kosong!');
+        }
+        e.preventDefault();
+    }
+</script>
+</body>
+</html>

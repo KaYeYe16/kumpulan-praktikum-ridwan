@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto - Real Madrid Fansite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="realmadird-logo.png" alt="Logo Real Madrid">
+        </div>
+        <nav>
+            <a href="latihan.html">Home</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="foto.html">Foto</a>
+            <a href="video.html">Video</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="side"></div>
+        <div class="center-content">
+            <h1>Galeri Foto Real Madrid</h1>
+            <div class="gallery">
+                <img src="realmadrid-squad.jpg" alt="Foto 1">
+                <img src="realmadrid-stadion.jpg">
+                <img src="realmadrid-cristiano.jpeg" alt="Foto 3">
+                <img src="realmadrid-111.jpg" alt="Foto 4">
+                <img src="realmadrid-raul.jpg" alt="Foto 5">
+                <img src="realmadrid-222.jpg" alt="Foto 6">
+                <img src="realmadrid-modric.jpg" alt="Foto 6">
+                <img src="realmadrid-333.jpg" alt="Foto 6">
+                <img src="realmadrid-mbappe.jpg" alt="Foto 6">
+                <img src="realmadrid-444.jpg" alt="Foto 6">
+                <img src="realmadrid-bellingham.jpg" alt="Foto 6">
+                <img src="reakmadrid-thropy.jpg" alt="Foto 6">
+            </div>
+        </div>
+        <div class="side"></div>
+    </div>
+
+    <!-- Modal Foto -->
+    <div id="modal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("modal-img");
+        const captionText = document.getElementById("caption");
+        const images = document.querySelectorAll(".gallery img");
+        const close = document.getElementsByClassName("close")[0];
+
+        images.forEach(img => {
+            img.onclick = function() {
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+            }
+        });
+
+        close.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+    <footer>
+        &copy; 2025 Real Madrid Fansite
+    </footer>
+</body>
+</html>

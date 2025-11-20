@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan 1 - Highlight Paragraf (jQuery)</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { color: black; }
+    p { text-align: justify; font-size: 16px; }
+    .highlight { color: red; background: yellow; font-weight: bold; }
+    button {
+      margin-top: 20px;
+      padding: 8px 16px;
+      background-color: #e9e9e9;
+      border: 1px solid #999;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>PTIK FKIP UNS</h1>
+  <p id="paragraf">
+    The Faculty of Teacher Training and Education, Sebelas Maret University, Surakarta
+    is an Educational Personnel Education Institution (LPTK) which has 24 study programs
+    in 6 majors. Each study program has its own characteristics in producing
+    superior, strong and intelligent educational staff. The Informatics and Computer Technology Education (PTIK) 
+    study program is planned to take shelter in the
+    management of the Engineering and Vocational Education (PTK) department.
+    PTIK is a study program that will produce graduates who are 
+    prioritized to teach in vocational/vocational programs. So, it would be better if PTIK was under the
+    PTK department which oversees vocational programs such as Building Engineering Education, 
+    and Mechanical Engineering Education. PTIK will conduct 
+    resource sharing with the mathematics study program.
+  </p>
+  <button id="tombol">Highlight Paragraph</button>
+  <script>
+    $(document).ready(function() {
+      let highlighted = false;
+      $("#tombol").click(function() {
+        if (!highlighted) {
+          $("#paragraf").html(function(_, teks) {
+            return teks
+              .replace(/Faculty of Teacher Training and Education/g, '<span class="highlight">$&</span>')
+              .replace(/Sebelas Maret University/g, '<span class="highlight">$&</span>')
+              .replace(/superior, strong and intelligent educational staff/g, '<span class="highlight">$&</span>')
+              .replace(/Educational Personnel Education Institution \(LPTK\)/g, '<span class="highlight">$&</span>')
+              .replace(/Informatics and Computer Technology Education \(PTIK\)/g, '<span class="highlight">$&</span>')
+              .replace(/Engineering and Vocational Education \(PTK\)/g, '<span class="highlight">$&</span>')
+              .replace(/prioritized to teach in vocational\/vocational programs/g, '<span class="highlight">$&</span>')
+              .replace(/Building Engineering Education/g, '<span class="highlight">$&</span>')
+              .replace(/Mechanical Engineering Education/g, '<span class="highlight">$&</span>')
+              .replace(/resource sharing with the mathematics study program/g, '<span class="highlight">$&</span>');
+          });
+          highlighted = true;
+        } else {
+          location.reload(); 
+        }
+      });
+    });
+  </script>
+</body>
+</html>

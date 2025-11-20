@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage</title>
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;1,100;1,200;1,300;1,400;1,500&family=Lilita+One&display=swap');
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light Mode (Default) */
+        body.light-mode {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .label {
+            display: block;
+            text-align: center;
+        }
+
+        .tulisan {
+            text-align: center;
+            margin: auto;
+            border: 2px solid;
+            width: 50%;
+            padding: 20px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            position: absolute;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* Light Mode Tulisan */
+        body.light-mode .tulisan {
+            background-color: #f5f5f5;
+            border-color: #ddd;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Dark Mode Tulisan */
+        body.dark-mode .tulisan {
+            background-color: #2d2d2d;
+            border-color: #444;
+            box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked + .slider:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="tulisan">
+        <h1>Universitas Sebelas Maret</h1>
+        <h2>Pendidikan Teknik Informatika dan Komputer</h2>
+    </div>
+
+    <div class="label">
+        <h3>Dark Mode</h3>
+        <label class="switch">
+            <input type="checkbox" onchange="ubahTema(event)" id="darkModeToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <script type="text/javascript">
+        // Fungsi untuk mengecek tema tersimpan saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Halaman dimuat');
+            const savedTheme = localStorage.getItem('theme');
+            const toggle = document.getElementById('darkModeToggle');
+            
+            console.log('Tema tersimpan:', savedTheme);
+            console.log('Toggle element:', toggle);
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.body.classList.remove('light-mode');
+                if (toggle) toggle.checked = true;
+                console.log('Dark mode diaktifkan');
+            } else {
+                document.body.classList.add('light-mode');
+                document.body.classList.remove('dark-mode');
+                if (toggle) toggle.checked = false;
+                console.log('Light mode diaktifkan');
+            }
+            
+            console.log('Body classes:', document.body.className);
+        });
+
+        // Fungsi untuk mengubah tema
+        function ubahTema(event) {
+            console.log('Toggle diklik');
+            const isChecked = event.target.checked;
+            console.log('Status checked:', isChecked);
+            
+            if (isChecked) {
+                // Aktifkan Dark Mode
+                document.body.classList.add('dark-mode');
+                document.body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+                console.log('Beralih ke Dark Mode');
+            } else {
+                // Aktifkan Light Mode
+                document.body.classList.add('light-mode');
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+                console.log('Beralih ke Light Mode');
+            }
+            
+            console.log('Body classes sekarang:', document.body.className);
+            console.log('LocalStorage theme:', localStorage.getItem('theme'));
+        }
+    </script>
+</body>
+</html>
